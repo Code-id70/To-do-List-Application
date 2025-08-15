@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p class="head-name">Todo List </p>
+
+  <div class="top-name">
+    <p>Activity</p>
+
+    <p>Due Date and Time</p>
+  </div>
+  <div class="input-grid">
+    <input placeholder="Add item todo" class="js-name-input add-todo">
+    <!-- <p class="date">Due Date</p> -->
+    <input type="datetime-local" class="js-due-date add-date">
+    
+    <button class="add-item-button js-add-item">Add</button>
+  </div>
+
+  <!-- this div will fetch the todolist from the console and display in the html page -->
+  <div class="js-item-list list-grid"></div>
+
+  <script src="script.js"> </script>
+</body>
+</html>
