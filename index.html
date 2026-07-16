@@ -1,30 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Todo List Project</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <p class="head-name">Todo List </p>
+  <div class="app">
+    <div class="js-status" style="display:none; position: fixed; top: 10px; right: 10px; background: #ef4444; color: white; padding: 10px 16px; border-radius: 8px; font-family: sans-serif; font-size: 13px; z-index: 9999;">⚠ JavaScript Error - Check Console</div>
 
-  <div class="top-name">
-    <p>Activity</p>
+    <header class="app-header">
+      <div class="header-left">
+        <h1>TaskFlow</h1>
+        <p>Organize your day. One task at a time.</p>
+      </div>
+      <button class="theme-toggle js-theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <span class="theme-icon js-theme-icon">🌙</span>
+      </button>
+    </header>
 
-    <p>Due Date and Time</p>
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-number js-total-tasks">0</span>
+        <span class="stat-title">Total Tasks</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number js-pending-tasks">0</span>
+        <span class="stat-title">Pending</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number js-completed-tasks">0</span>
+        <span class="stat-title">Completed</span>
+      </div>
+    </section>
+
+    <section class="progress-section">
+      <div class="progress-header">
+        <span class="progress-label">Progress</span>
+        <span class="progress-text js-progress-text">0 of 0 tasks completed</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill js-progress-fill" style="width:0%"></div>
+      </div>
+      <span class="progress-percent js-progress-percent">0%</span>
+    </section>
+
+    <section class="task-card">
+      <div class="task-form">
+        <div class="input-group">
+          <label for="task-input">Task</label>
+          <input id="task-input" class="js-name-input add-todo" type="text" placeholder="What needs to be done?" autocomplete="off" />
+        </div>
+        <div class="input-group">
+          <label for="due-date-input">Due Date & Time</label>
+          <input id="due-date-input" type="datetime-local" class="js-due-date add-date" />
+        </div>
+        <div class="input-group">
+          <label for="priority-input">Priority</label>
+          <select id="priority-input" class="js-priority add-priority">
+            <option value="low">Low </option>
+            <option value="medium" selected>Medium </option>
+            <option value="high">High </option>
+          </select>
+        </div>
+        <button class="add-item-button js-add-item">+ Add Task</button>
+      </div>
+    </section>
+
+    <section class="tasks-section">
+      <div class="tasks-toolbar">
+        <h2>Your Tasks</h2>
+        <div class="toolbar-actions">
+          <div class="search-wrap">
+            <input id="search-input" class="js-search-input search-input" type="text" placeholder="Search tasks..." autocomplete="off" />
+          </div>
+          <div class="filter-buttons" role="group" aria-label="Task filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="js-item-list list-grid" role="list"></div>
+    </section>
   </div>
-  <div class="input-grid">
-    <input placeholder="Add item todo" class="js-name-input add-todo">
-    <!-- <p class="date">Due Date</p> -->
-    <input type="datetime-local" class="js-due-date add-date">
-    
-    <button class="add-item-button js-add-item">Add</button>
+
+  <div class="modal-overlay js-modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Edit Task</h3>
+        <button class="modal-close js-modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="input-group">
+          <label for="edit-task-input">Task</label>
+          <input id="edit-task-input" class="js-edit-task-input" type="text" autocomplete="off" />
+        </div>
+        <div class="input-group">
+          <label for="edit-due-date-input">Due Date & Time</label>
+          <input id="edit-due-date-input" type="datetime-local" class="js-edit-due-date" />
+        </div>
+        <div class="input-group">
+          <label for="edit-priority-input">Priority</label>
+          <select id="edit-priority-input" class="js-edit-priority">
+            <option value="low">Low </option>
+            <option value="medium">Medium </option>
+            <option value="high">High </option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary js-modal-cancel">Cancel</button>
+        <button class="btn btn-primary js-modal-save">Save Changes</button>
+      </div>
+    </div>
   </div>
 
-  <!-- this div will fetch the todolist from the console and display in the html page -->
-  <div class="js-item-list list-grid"></div>
-
-  <script src="script.js"> </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
